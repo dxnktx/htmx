@@ -6,12 +6,17 @@ use App\Http\Requests\StoreSurveyRequest;
 use App\Models\Survey;
 use App\Models\Unit;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Support\Carbon;
 use Illuminate\View\View;
 
 class SurveyController extends Controller
 {
-    public function create(): View
+    public function create(): View|RedirectResponse
     {
+        if ($this->surveyHasExpired()) {
+            return redirect()->route('survey.expired');
+        }
+
         return view('survey.form', [
             'units' => Unit::query()->select('id', 'ten_don_vi')->get(),
             'studentYears' => Survey::studentYears(),
@@ -25,6 +30,10 @@ class SurveyController extends Controller
 
     public function store(StoreSurveyRequest $request): RedirectResponse
     {
+        if ($this->surveyHasExpired()) {
+            return redirect()->route('survey.expired');
+        }
+
         $data = $request->validated();
 
         if (Survey::where('email', $data['email'])->exists()) {
@@ -74,5 +83,12 @@ class SurveyController extends Controller
     public function alreadySubmitted(): View
     {
         return view('survey.already-submitted');
+    }
+
+    private function surveyHasExpired(): bool
+    {
+        $deadline = Carbon::parse('2026-11-05 23:59:00', 'Asia/Ho_Chi_Minh');
+
+        return Carbon::now('Asia/Ho_Chi_Minh')->greaterThan($deadline);
     }
 }

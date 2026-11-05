@@ -136,7 +136,6 @@
                         <th>Hoàn cảnh</th>
                         <th>Tỉnh thành</th>
                         <th>Khởi hành</th>
-                        <th>Hỗ trợ</th>
                         <th>Ghi chú của sinh viên</th>
                         <th>Trạng thái đồng ý</th>
                         <th>Thời gian gửi</th>
@@ -155,7 +154,6 @@
                             <td>{{ $item->family_situation_label }}</td>
                             <td>{{ $item->destination_province_label }}</td>
                             <td>{{ $item->departure_time_label }}</td>
-                            <td>{{ \Illuminate\Support\Str::limit($item->support_type_label, 40) }}</td>
                             <td>{{ $item->student_note }}</td>
                             <td>{{ $item->is_agreed ? 'Có' : 'Không' }}</td>
                             <td>{{ optional($item->created_at)->format('d/m/Y H:i') }}</td>
@@ -173,7 +171,7 @@
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="14" class="text-center text-muted py-4">Chưa có lượt khảo sát nào.</td>
+                            <td colspan="13" class="text-center text-muted py-4">Chưa có lượt khảo sát nào.</td>
                         </tr>
                     @endforelse
                 </tbody>

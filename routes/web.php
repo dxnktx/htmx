@@ -10,6 +10,7 @@ Route::get('/khao-sat', [SurveyController::class, 'create'])->name('survey.creat
 Route::post('/khao-sat/store', [SurveyController::class, 'store'])->name('survey.store');
 Route::get('/khao-sat/thanh-cong', [SurveyController::class, 'success'])->name('survey.success');
 Route::get('/khao-sat/da-hoan-thanh', [SurveyController::class, 'alreadySubmitted'])->name('survey.already-submitted');
+Route::view('/khao-sat/het-han', 'survey.expired')->name('survey.expired');
 
 Route::middleware(['auth', 'permission:browse-dashboard'])->prefix('admin')->group(function () {
     Route::get('/khao-sat', [SurveyAdminController::class, 'index'])->name('admin.surveys.index');
