@@ -44,6 +44,15 @@
 </li>
 @endcan
 
+@can('browse-station')
+<li class="nav-item">
+    <a class="nav-link {{ Request::is('admin/wards*') ? 'active' : '' }}" href="{{ route('admin.wards.index') }}">
+        <i class="nav-icon bi bi-geo-alt"></i>
+        <p>{{ __('Wards') }}</p>
+    </a>
+</li>
+@endcan
+
 @can('browse-unit')
 <li class="nav-item {{ Request::is('unit/*') || Request::is('unit') ? 'menu-open' : '' }}">
     <a href="#" class="nav-link {{ Request::is('unit') || Request::is('unit/*') ? 'active' : '' }}">

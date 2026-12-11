@@ -1,7 +1,0 @@
-app/Http/Controllers/SurveyController.php
-changed_files.txt
-export2810/app/Http/Controllers/Admin/SurveyAdminController.php
-export2810/resources/views/admin/surveys/index.blade.php
-export2810/routes/web.php
-resources/views/survey/expired.blade.php
-routes/web.php

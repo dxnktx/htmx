@@ -54,18 +54,94 @@
         @enderror
     </div>
 </div>
+
 <div class='row mb-3'>
-    <label for='dia_diem_den' class='col-sm-2 col-form-label'></label>
-    <div class='col-sm-10'>
+    <label class='col-sm-12 col-form-label'>
+        {{ __('Bạn đã đăng ký hoặc nhận hỗ trợ về quê từ chương trình khác chưa? ') }}
+    </label>
+    <div class='col-sm-11'>
+        @php
+            $supportStatus = old('trang_thai_ho_tro_khac', $trip->trang_thai_ho_tro_khac);
+        @endphp
+        @foreach ([0 => 'Chưa', 1 => 'Đã đăng ký, đang chờ kết quả', 2 => 'Đã được hỗ trợ (ghi rõ nội dung)'] as $value => $label)
+            <div class='form-check'>
+                <input type='radio' name='trang_thai_ho_tro_khac'
+                    id='trang_thai_ho_tro_khac_{{ $value }}'
+                    class='form-check-input @error('trang_thai_ho_tro_khac') is-invalid @enderror'
+                    value='{{ $value }}'
+                    @checked((string) $supportStatus === (string) $value)
+                    required>
+                <label class='form-check-label' for='trang_thai_ho_tro_khac_{{ $value }}'>
+                    {{ $label }}
+                </label>
+            </div>
+        @endforeach
+        @error('trang_thai_ho_tro_khac')
+            <div class='invalid-feedback d-block'>{{ $message }}</div>
+        @enderror
+
+        <div id='noi_dung_ho_tro_khac_wrapper'
+            @if ((string) $supportStatus !== '2') hidden @endif>
+            <label for='noi_dung_ho_tro_khac' class='form-label mt-2'>
+                {{ __('Nội dung hỗ trợ đã nhận') }}
+            </label>
+            <textarea name='noi_dung_ho_tro_khac' id='noi_dung_ho_tro_khac'
+                class='form-control @error('noi_dung_ho_tro_khac') is-invalid @enderror'
+                rows='3'
+                @if ((string) $supportStatus !== '2') disabled @endif
+                @if ((string) $supportStatus === '2') required @endif>{{ old('noi_dung_ho_tro_khac', $trip->noi_dung_ho_tro_khac) }}</textarea>
+            @error('noi_dung_ho_tro_khac')
+                <div class='invalid-feedback'>{{ $message }}</div>
+            @enderror
+        </div>
+    </div>
+</div>
+
+<div class='row mb-3'>  
+    <div class='col-sm-12' style="margin-top: 20px;"> 
         <input class="form-check-input" type="checkbox" value="1" name="dong_y_cam_ket"
             id="dong_y_cam_ket"
             class='form-control @error('dong_y_cam_ket') is-invalid @enderror'
-            value='{{ old('dong_y_cam_ket', $item->dong_y_cam_ket) }}' required>
-        <label class="form-check-label" for="dong_y_cam_ket">
-            {{ __('Sau khi đọc và tìm hiểu rõ về chương trình, tôi đồng ý đăng ký và cam kết tham gia chương trình') }}
-        </label>
+            value='{{ old('dong_y_cam_ket', $item->dong_y_cam_ket) }}' required>       
+        <span class="form-check-label" for="dong_y_cam_ket" style="font-weight: 600; font-style:italic">
+            {{ __('Tôi cam kết thông tin trung thực, không nhận trùng hỗ trợ và hiểu rằng phương án hỗ trợ do Ban
+Tổ chức quyết định.') }}
+</span>
         @error('dong_y_cam_ket')
             <div class='invalid-feedback'>{{ $message }}</div>
         @enderror
     </div>
 </div>
+
+@push('scripts')
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const supportStatusInputs = document.querySelectorAll(
+                'input[name="trang_thai_ho_tro_khac"]'
+            );
+            const detailWrapper = document.getElementById('noi_dung_ho_tro_khac_wrapper');
+            const detailInput = document.getElementById('noi_dung_ho_tro_khac');
+
+            function toggleSupportDetail() {
+                const selected = document.querySelector(
+                    'input[name="trang_thai_ho_tro_khac"]:checked'
+                );
+                const shouldShow = selected && selected.value === '2';
+
+                detailWrapper.hidden = !shouldShow;
+                detailInput.disabled = !shouldShow;
+                detailInput.required = shouldShow;
+
+                if (!shouldShow) {
+                    detailInput.value = '';
+                }
+            }
+
+            supportStatusInputs.forEach(function(input) {
+                input.addEventListener('change', toggleSupportDetail);
+            });
+
+            toggleSupportDetail();
+        });
+    </script>
+@endpush

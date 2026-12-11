@@ -187,7 +187,7 @@
                 <label for='tinh_thanh' class='col-md-12 col-form-label'>{{ __('Điểm đến') }}</label>
                 <div class='col-md-12'>
                     <select name="tinh_thanh" class='form-control' disabled>
-                        <option value="{{ $trip->tinh_thanh }}">{{ $trip->tinh_thanh }}</option>
+                        <option value="{{ $trip->tinh_thanh }}">{{ $ward->name ?? '' }}, {{ $trip->tinh_thanh }}</option>
                     </select>
                 </div>
             </div>
@@ -275,6 +275,35 @@
                 <div class='col-md-12'>
                     <input type='text' name='chi_nhanh' class='form-control' value='{{ $user->chi_nhanh }}'
                         disabled />
+                </div>
+            </div>
+
+            <div class='col-md-6'>
+                <label class='col-md-12 col-form-label'>
+                    {{ __('Bạn đã đăng ký hoặc nhận hỗ trợ về quê từ chương trình khác chưa?') }}
+                </label>
+                <div class='col-md-12'>
+                    @php
+                        $supportStatus = $trip->trang_thai_ho_tro_khac;
+                        $supportStatusLabel = match (true) {
+                            is_null($supportStatus) || $supportStatus === '' => 'Không có',
+                            (string) $supportStatus === '0' => 'Chưa',
+                            (string) $supportStatus === '1' => 'Đã đăng ký, đang chờ kết quả',
+                            (string) $supportStatus === '2' => 'Đã được hỗ trợ (ghi rõ nội dung)',
+                            default => 'Không có',
+                        };
+                    @endphp
+                    <input type='text' class='form-control'
+                        value='{{ $supportStatusLabel }}' disabled />
+                </div>
+            </div>
+
+            <div class='col-md-6'>
+                <label for='noi_dung_ho_tro_khac'
+                    class='col-md-12 col-form-label'>{{ __('Nội dung hỗ trợ đã nhận') }}</label>
+                <div class='col-md-12'>
+                    <textarea name='noi_dung_ho_tro_khac' class='form-control' rows='3'
+                        disabled>{{ filled($trip->noi_dung_ho_tro_khac) ? $trip->noi_dung_ho_tro_khac : '—' }}</textarea>
                 </div>
             </div>
 

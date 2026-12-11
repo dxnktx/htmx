@@ -2,10 +2,12 @@
 
 namespace Modules\TripBooking\src\Models;
 
-use Modules\TripBooking\src\Traits\Filterable;
+use App\Models\Ward;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Modules\Authetication\src\Models\User;
+use Modules\TripBooking\src\Traits\Filterable;
 
 class Trip extends Model
 {
@@ -21,16 +23,25 @@ class Trip extends Model
         'hanh_ly_mang_theo',
         'van_de_suc_khoe',
         'tinh_thanh',
-        'tinh_thanh',
+        'ward_id',
         'dia_diem_xuong_xe',
-        'dong_y_cam_ket'
+        'dong_y_cam_ket',
+        'trang_thai_ho_tro_khac',
+        'noi_dung_ho_tro_khac',
     ];
 
-    public function rUser() {     
+    public function rUser(): BelongsTo
+    {
         return $this->belongsTo( User::class, 'ma_sinh_vien', 'ma_sinh_vien' );            
     }
     
-    public function rStudent() {     
+    public function rStudent(): BelongsTo
+    {
         return $this->belongsTo( Student::class, 'ma_sinh_vien', 'ma_sinh_vien' );            
+    }
+
+    public function ward(): BelongsTo
+    {
+        return $this->belongsTo(Ward::class);
     }
 }

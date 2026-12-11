@@ -22,11 +22,11 @@ class Student extends Model
         'danh_hieu_5_tot'
     ];
 
-    public function rUser() {     
-        return $this->belongsTo( User::class, 'ma_sinh_vien', 'ma_sinh_vien' );            
+    public function rUser() {
+        return $this->belongsTo( User::class, 'ma_sinh_vien', 'ma_sinh_vien' );
     }
-    
-    public function rTrip() {     
-        return $this->hasOne( Trip::class, 'ma_sinh_vien', 'ma_sinh_vien' );            
+
+    public function rTrip() {
+        return $this->hasOne( Trip::class, 'ma_sinh_vien', 'ma_sinh_vien' );
     }
 }

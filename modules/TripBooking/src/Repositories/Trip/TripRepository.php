@@ -2,6 +2,7 @@
 
 namespace Modules\TripBooking\src\Repositories\Trip;
 
+use App\Models\Ward;
 use Modules\TripBooking\src\Models\Trip;
 use Modules\TripBooking\src\Filters\TripFilter;
 use Modules\TripBooking\src\Http\Requests\Trip\SearchTripRequest;
@@ -54,8 +55,13 @@ class TripRepository extends BaseRepository implements TripRepositoryInterface
                 $trip->hanh_ly_mang_theo = $request->hanh_ly_mang_theo;
                 $trip->van_de_suc_khoe = $request->van_de_suc_khoe;
                 $trip->tinh_thanh = $request->tinh_thanh;
+                $trip->ward_id = $request->ward_id;
                 $trip->dia_diem_xuong_xe = $request->dia_diem_xuong_xe;
                 $trip->dong_y_cam_ket = $request->dong_y_cam_ket;
+                $trip->trang_thai_ho_tro_khac = $request->trang_thai_ho_tro_khac;
+                $trip->noi_dung_ho_tro_khac = $request->trang_thai_ho_tro_khac == 2
+                    ? trim($request->noi_dung_ho_tro_khac)
+                    : null;
 
                 $student = Student::where('ma_sinh_vien', $request->ma_sinh_vien)->firstOrNew();
                 $student->ma_sinh_vien = $request->ma_sinh_vien;

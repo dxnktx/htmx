@@ -28,11 +28,14 @@
                 <th>Hành lý mang theo</th>
                 <th>Vấn đề sức khỏe</th>
                 <th>Tỉnh thành</th>
+                <th>Phường/Xã</th>
                 <th>Địa điểm xuống xe</th>
                 <th>Tên tài khoản</th>
                 <th>Số tài khoản</th>
                 <th>Ngân hàng</th>
                 <th>Chi nhánh</th>
+                <th>Hỗ trợ về quê từ chương trình khác</th>
+                <th>Nội dung hỗ trợ đã nhận</th>
                 <th>Trạng thái</th>
                 <th>Ngày đăng ký</th>
             </tr>
@@ -86,11 +89,21 @@
                 <td>{!! htmlspecialchars($item->hanh_ly_mang_theo) !!}</td>
                 <td>{!! htmlspecialchars($item->van_de_suc_khoe) !!}</td>
                 <td>{!! $item->tinh_thanh !!}</td>
+                <td>{{ $item->ward->name ?? '' }}</td>
                 <td>{!! htmlspecialchars($item->dia_diem_xuong_xe) !!}</td>
                 <td>{!! htmlspecialchars($item->rUser->ten_tai_khoan ?? '') !!}</td>
                 <td>{!! "'" . ($item->rUser->so_tai_khoan ?? '') !!}</td>
                 <td>{!! htmlspecialchars($item->rUser->ngan_hang ?? '') !!}</td>
                 <td>{!! htmlspecialchars($item->rUser->chi_nhanh ?? '') !!}</td>
+                <td>
+                    @switch($item->trang_thai_ho_tro_khac)
+                        @case(0) Chưa @break
+                        @case(1) Đã đăng ký, đang chờ kết quả @break
+                        @case(2) Đã được hỗ trợ (ghi rõ nội dung) @break
+                        @default
+                    @endswitch
+                </td>
+                <td>{!! htmlspecialchars($item->noi_dung_ho_tro_khac ?? '') !!}</td>
                 <td>{!! $item->status == '0' ? 'Chờ xét duyệt' : ($item->status == '1' ? 'Chấp nhận' : 'Từ chối') !!}</td>
                 <td>{!! date('d/m/Y h:i:s', strtotime($item->created_at)) !!}</td>
             </tr>

@@ -3,6 +3,7 @@
 namespace Modules\TripBooking\src\Http\Controllers\Trip;
 
 use App\Http\Controllers\Controller;
+use App\Models\Ward;
 use Illuminate\Database\QueryException;
 use Illuminate\Support\Facades\Mail;
 use Modules\TripBooking\src\Mail\Websitemail;
@@ -58,8 +59,9 @@ class UpdateTripController extends Controller
         $trip = $this->tripRepository->findBy('ma_sinh_vien', $mssv);
         $user = User::where('ma_sinh_vien', $trip->ma_sinh_vien)->first();
         $student = Student::where('ma_sinh_vien', $trip->ma_sinh_vien)->first();
+        $ward = Ward::where('id', $trip->ward_id)->first();
 
-        return view('TripBooking::trip.detail', compact('trip', 'user', 'student'));
+        return view('TripBooking::trip.detail', compact('trip', 'user', 'student', 'ward'));
     }
 
     public function store(UpdateTripRequest $request)

@@ -67,7 +67,7 @@
     <div class='col-sm-10'>
         <input type='email' name='email'
             class='form-control @error('email') is-invalid @enderror'
-            value='{{ old('email', $user->email) }}'
+            value='{{ old('email', '') }}'
             placeholder='ldoe@example.com' required />
         @error('email')
             <div class='invalid-feedback'>{{ $message }}</div>

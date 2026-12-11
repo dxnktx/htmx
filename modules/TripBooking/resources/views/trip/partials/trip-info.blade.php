@@ -83,14 +83,14 @@
 
 <div class='row mb-3'>
     <label for='tinh_thanh'
-        class='col-sm-2 col-form-label'>{{ __('Bạn có nhu cầu về tỉnh nào?') }}</label>
+        class='col-sm-2 col-form-label'>{{ __('Chọn Tỉnh/thành?') }}</label>
     <div class='col-sm-10'>
-        <select name="tinh_thanh"
-            class='form-control @error('tinh_thanh') is-invalid @enderror'
+        <select id="tinh_thanh" name="tinh_thanh"
+            class='form-control @error('tinh_thanh') is-invalid @enderror @error('station_id') is-invalid @enderror'
             value='{{ old('tinh_thanh', $trip->tinh_thanh) }}' required>
             <option value="">-- Vui lòng chọn --</option>
             @foreach ($stations as $station)
-                <option value="{{ $station['tinh_thanh'] }}"
+                <option value="{{ $station['tinh_thanh'] }}" data-station-id="{{ $station['id'] }}"
                     @if ($station['tinh_thanh'] == old('tinh_thanh', $trip->tinh_thanh) || $station['tinh_thanh'] == $trip->tinh_thanh) selected="selected" @endif>
                     {{ $station['tinh_thanh'] }}</option>
             @endforeach
@@ -98,12 +98,125 @@
         @error('tinh_thanh')
             <div class='invalid-feedback'>{{ $message }}</div>
         @enderror
+        @error('station_id')
+            <div class='invalid-feedback'>{{ $message }}</div>
+        @enderror
     </div>
 </div>
 
+<input type="hidden" id="station_id" name="station_id" value="{{ old('station_id') }}">
+
+<div class='row mb-3'>
+    <label for='ward_id' class='col-sm-2 col-form-label'>{{ __('Địa điểm xuống xe') }}</label>
+    <div class='col-sm-10'>
+        <select id="ward_id" name="ward_id"
+            class='form-control @error('ward_id') is-invalid @enderror'
+            data-endpoint="{{ route('trip_wards') }}"
+            data-selected-ward="{{ old('ward_id', $trip->ward_id) }}"
+            required disabled>
+            <option value="">-- Vui lòng chọn tỉnh/thành trước --</option>
+        </select>
+        @error('ward_id')
+            <div class='invalid-feedback'>{{ $message }}</div>
+        @enderror
+        <div id="ward-load-error" class="text-danger small" role="alert" hidden></div>
+    </div>
+</div>
+
+@push('scripts')
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const stationSelect = document.getElementById('tinh_thanh');
+            const stationIdInput = document.getElementById('station_id');
+            const wardSelect = document.getElementById('ward_id');
+            const wardLoadError = document.getElementById('ward-load-error');
+
+            if (!stationSelect || !stationIdInput || !wardSelect) {
+                return;
+            }
+
+            let requestController;
+            let selectedWardId = wardSelect.dataset.selectedWard;
+
+            const loadWards = async (preserveSelection = false) => {
+                requestController?.abort();
+
+                const stationId = stationSelect.selectedOptions[0]?.dataset.stationId;
+                stationIdInput.value = stationId || '';
+                wardSelect.replaceChildren(new Option(
+                    stationId ? 'Đang tải phường/xã...' : '-- Vui lòng chọn tỉnh/thành trước --',
+                    ''
+                ));
+                wardSelect.disabled = !stationId;
+                wardLoadError.textContent = '';
+                wardLoadError.hidden = true;
+                wardSelect.setAttribute('aria-busy', stationId ? 'true' : 'false');
+
+                if (!stationId) {
+                    return;
+                }
+
+                requestController = new AbortController();
+                wardSelect.disabled = false;
+
+                try {
+                    const url = new URL(wardSelect.dataset.endpoint, window.location.origin);
+                    url.searchParams.set('station_id', stationId);
+
+                    const response = await fetch(url, {
+                        headers: { Accept: 'application/json' },
+                        signal: requestController.signal,
+                    });
+
+                    if (!response.ok) {
+                        throw new Error('Không thể tải danh sách phường/xã.');
+                    }
+
+                    const wards = await response.json();
+                    wardSelect.replaceChildren(new Option(
+                        wards.length ? '-- Vui lòng chọn --' : '-- Chưa có phường/xã --',
+                        ''
+                    ));
+
+                    for (const ward of wards) {
+                        const option = new Option(ward.name, ward.id);
+                        if (preserveSelection && String(ward.id) === String(selectedWardId)) {
+                            option.selected = true;
+                        }
+                        wardSelect.add(option);
+                    }
+
+                    if (wards.length === 0) {
+                        wardLoadError.textContent = 'Tỉnh/thành phố này chưa có dữ liệu phường/xã.';
+                        wardLoadError.hidden = false;
+                    }
+
+                    wardSelect.setAttribute('aria-busy', 'false');
+                } catch (error) {
+                    if (error.name === 'AbortError') {
+                        return;
+                    }
+
+                    wardSelect.replaceChildren(new Option('-- Không thể tải phường/xã --', ''));
+                    wardLoadError.textContent = 'Không thể tải danh sách phường/xã. Vui lòng thử lại.';
+                    wardLoadError.hidden = false;
+                    wardSelect.setAttribute('aria-busy', 'false');
+                }
+            };
+
+            stationSelect.addEventListener('change', () => {
+                selectedWardId = '';
+                loadWards();
+            });
+
+            loadWards(true);
+        });
+    </script>
+@endpush
+
 <div class='row mb-3'>
     <label for='dia_diem_xuong_xe'
-        class='col-sm-2 col-form-label'>{{ __('Bạn có nhu cầu xuống xe ở địa điểm nào?') }}</label>
+        class='col-sm-2 col-form-label'>{{ __('Địa điểm khác') }}</label>
     <div class='col-sm-10'>
         <input type='text' name='dia_diem_xuong_xe'
             class='form-control @error('dia_diem_xuong_xe') is-invalid @enderror'

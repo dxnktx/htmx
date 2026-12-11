@@ -23,7 +23,7 @@ class StudentExport implements FromView
     */
     public function view(): View
     {
-        $students = \Modules\TripBooking\src\Models\Student::with('rUser', 'rTrip')->orderBy('created_at')->get();
+        $students = \Modules\TripBooking\src\Models\Student::with('rUser', 'rTrip.ward')->orderBy('created_at')->get();
         
         return view('TripBooking::student.export', [
             'students' => $students,

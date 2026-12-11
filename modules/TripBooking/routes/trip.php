@@ -1,14 +1,16 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use Modules\TripBooking\src\Http\Controllers\Trip\SearchTripController;
 use Modules\TripBooking\src\Http\Controllers\Trip\TripController;
 use Modules\TripBooking\src\Http\Controllers\Trip\UpdateTripController;
-use Modules\TripBooking\src\Http\Controllers\Trip\SearchTripController;
+use Modules\TripBooking\src\Http\Controllers\Trip\WardLookupController;
 
 Route::group(['middleware' => 'locale'], function () {
 
     // routes for trip
     Route::prefix('trip')->group(function () {
+        Route::get('/wards', [WardLookupController::class, 'index'])->name('trip_wards');
         Route::get('/create', [UpdateTripController::class, 'create']);
         Route::post('/create', [UpdateTripController::class, 'store'])->name('trip_create');
         Route::get('/detail/{mssv?}', [UpdateTripController::class, 'detail'])->name('trip_detail');

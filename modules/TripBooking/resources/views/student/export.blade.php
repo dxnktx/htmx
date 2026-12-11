@@ -29,11 +29,14 @@
                 <th>Hành lý mang theo</th>
                 <th>Vấn đề sức khỏe</th>
                 <th>Tỉnh thành</th>
+                <th>Phường/Xã</th>
                 <th>Địa điểm xuống xe</th>
                 <th>Tên tài khoản</th>
                 <th>Số tài khoản</th>
                 <th>Ngân hàng</th>
                 <th>Chi nhánh</th>
+                <th>Trạng thái hỗ trợ chương trình khác</th>
+                <th>Nội dung hỗ trợ chương trình khác</th>
                 <th>Trạng thái</th>
                 <th>Ngày đăng ký</th>
             </tr>
@@ -41,6 +44,10 @@
         <tbody>
             @foreach($students as $item)
             <tr>
+                @php
+                    $supportStatus = $item->rTrip->trang_thai_ho_tro_khac ?? null;
+                    $supportDetail = $item->rTrip->noi_dung_ho_tro_khac ?? null;
+                @endphp
                 <td>{{ $loop->index + 1 }}</td>
                 <td>
                     @isset($item->rUser->uid) 
@@ -96,11 +103,21 @@
                 <td>{!! htmlspecialchars($item->rTrip->hanh_ly_mang_theo ?? '') !!}</td>
                 <td>{!! htmlspecialchars($item->rTrip->van_de_suc_khoe ?? '') !!}</td>
                 <td>{!! $item->rTrip->tinh_thanh ?? '' !!}</td>
+                <td>{{ $item->rTrip->ward->name ?? '' }}</td>
                 <td>{!! htmlspecialchars($item->rTrip->dia_diem_xuong_xe ?? '') !!}</td>
                 <td>{!! htmlspecialchars($item->rUser->ten_tai_khoan ?? '') !!}</td>
                 <td>{!! "'" . ($item->rUser->so_tai_khoan ?? '') !!}</td>
                 <td>{!! htmlspecialchars($item->rUser->ngan_hang ?? '') !!}</td>
                 <td>{!! htmlspecialchars($item->rUser->chi_nhanh ?? '') !!}</td>
+                <td>
+                    @switch($supportStatus)
+                        @case(0) Chưa @break
+                        @case(1) Đã đăng ký, đang chờ kết quả @break
+                        @case(2) Đã được hỗ trợ (ghi rõ nội dung) @break
+                        @default —
+                    @endswitch
+                </td>
+                <td>{!! filled($supportDetail) ? htmlspecialchars($supportDetail) : '—' !!}</td>
                 @if(isset($item->rTrip))
                     <td>{!! $item->rTrip->status == '0' ? 'Chờ xét duyệt' : ($item->rTrip->status == '1' ? 'Chấp nhận' : 'Từ chối') !!}</td>
                 @else

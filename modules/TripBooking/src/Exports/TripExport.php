@@ -23,7 +23,7 @@ class TripExport implements FromView
     */
     public function view(): View
     {
-        $trips = Trip::with('rUser', 'rStudent')->orderBy('created_at')->get();
+        $trips = Trip::with('rUser', 'rStudent', 'ward')->orderBy('created_at')->get();
         
         return view('TripBooking::trip.export', compact('trips'));
     }
