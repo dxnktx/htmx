@@ -120,6 +120,7 @@ class UserRepository extends BaseRepository implements UserRepositoryInterface
     {
         $request->name != '' ? $data['name'] = $request->name : '';
         $request->email != '' ? $data['email'] = $request->email : '';
+        $data['ten_don_vi'] = $request->ten_don_vi;
         $request->image != '' ? $data['photo'] = storeImage($request) : '';
         (isset($request->password) && $request->password != null) ? $data['password'] = Hash::make($request->password) : '';
 

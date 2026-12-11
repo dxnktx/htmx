@@ -31,6 +31,7 @@ class User extends Authenticatable
         'name',
         'email',
         'password',
+        'ten_don_vi',
         'photo',
         'ma_sinh_vien',
         'ho_va_ten',

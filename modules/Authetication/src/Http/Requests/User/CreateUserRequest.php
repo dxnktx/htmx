@@ -27,6 +27,7 @@ class CreateUserRequest extends BaseFormRequest
             'name' => 'required',
             'email' => 'required|email|unique:users,email',
             'password' => 'required',
+            'ten_don_vi' => 'required|exists:units,ten_don_vi',
             'role',
             'permission',
         ]);

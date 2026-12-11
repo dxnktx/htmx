@@ -26,6 +26,7 @@ class UpdateUserRequest extends BaseFormRequest
         return array_merge(parent::rules(), [
             'id' => 'required',
             'email' => 'required|email',
+            'ten_don_vi' => 'required|exists:units,ten_don_vi',
         ]);
     }
 

@@ -12,6 +12,7 @@ use Modules\Authetication\src\Models\User;
 use Modules\Authetication\src\Repositories\User\UserRepositoryInterface;
 use Modules\Authetication\src\Repositories\Role\RoleRepositoryInterface;
 use Modules\Authetication\src\Repositories\Permission\PermissionRepositoryInterface;
+use Modules\TripBooking\src\Models\Unit;
 
 class CreateUserController extends Controller
 {
@@ -40,9 +41,14 @@ class CreateUserController extends Controller
     public function create(): View
     {            
         $roles = $this->roleRepository->all()->forget(0);
+        $units = Unit::query()
+            ->orderBy('ten_don_vi')
+            ->pluck('ten_don_vi', 'ten_don_vi');
+        $units->prepend('-- Chọn đơn vị đào tạo --', '');
         //$permissions = $this->permissionRepository->all();
         return view('Authetication::user.create', [
             'roles' => $roles->pluck('name', 'id'),
+            'units' => $units,
         ]);
     }
 

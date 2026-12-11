@@ -20,6 +20,9 @@
                         <div class="col-md-6 form-floating mb-3">
                             <x-authetication::forms.password name="password" label="{{ __(' Password') }}" :value="old('password')" />
                         </div>
+                        <div class="col-md-6 form-floating mb-3">
+                            <x-authetication::forms.select name="ten_don_vi" label="{{ __('Đơn vị đào tạo') }}" :options="$units" :value="old('ten_don_vi')" />
+                        </div>
                         <div class="col-md-6 mb-3">
                             <x-authetication::forms.image name="image" label="{{ __('Image') }}" :value="old('image')" />
                         </div>

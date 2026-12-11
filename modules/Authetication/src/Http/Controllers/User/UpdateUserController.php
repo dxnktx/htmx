@@ -18,6 +18,7 @@ use Illuminate\View\View;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Route;
+use Modules\TripBooking\src\Models\Unit;
 
 class UpdateUserController extends Controller
 {
@@ -47,9 +48,14 @@ class UpdateUserController extends Controller
     {
         $user = $this->userRepository->find($id);
         $roles = $this->roleRepository->all()->toArray();
+        $units = Unit::query()
+            ->orderBy('ten_don_vi')
+            ->pluck('ten_don_vi', 'ten_don_vi');
+        $units->prepend('-- Chọn đơn vị đào tạo --', '');
         return view('Authetication::user.update', [
             'user' => $user,
             'roles' => collect(Arr::pluck($roles, 'name', 'id')),
+            'units' => $units,
         ]);
     }
 

@@ -1,0 +1,17 @@
+changed_files.txt
+export/changed_files.txt
+export/export/changed_files.txt
+export/modules/TripBooking/resources/views/trip/detail.blade.php
+export/modules/TripBooking/resources/views/trip/partials/trip-info.blade.php
+export/modules/TripBooking/src/Http/Controllers/Trip/UpdateTripController.php
+export/modules/TripBooking/src/Http/Requests/Trip/UpdateTripRequest.php
+export/modules/TripBooking/src/Repositories/Trip/TripRepository.php
+modules/Authetication/database/migrations/2026_12_11_000000_add_ten_don_vi_to_users_table.php
+modules/Authetication/resources/views/user/create.blade.php
+modules/Authetication/resources/views/user/update.blade.php
+modules/Authetication/src/Http/Controllers/User/CreateUserController.php
+modules/Authetication/src/Http/Controllers/User/UpdateUserController.php
+modules/Authetication/src/Http/Requests/User/CreateUserRequest.php
+modules/Authetication/src/Http/Requests/User/UpdateUserRequest.php
+modules/Authetication/src/Models/User.php
+modules/Authetication/src/Repositories/User/UserRepository.php
