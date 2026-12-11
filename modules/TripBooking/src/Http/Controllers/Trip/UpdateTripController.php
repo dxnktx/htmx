@@ -50,8 +50,9 @@ class UpdateTripController extends Controller
         $user = User::where('id', auth()->user()->id ?? '')->firstOrNew();
         $student = Student::where('ma_sinh_vien', auth()->user()->ma_sinh_vien ?? '')->firstOrNew();
         $trip = Trip::where('ma_sinh_vien', auth()->user()->ma_sinh_vien ?? '')->firstOrNew();
+        $hideDiaDiemXuongXe = is_null($id);
 
-        return view('TripBooking::trip.edit', compact('item', 'units', 'stations', 'banks', 'user', 'student', 'trip'));
+        return view('TripBooking::trip.edit', compact('item', 'units', 'stations', 'banks', 'user', 'student', 'trip', 'hideDiaDiemXuongXe'));
     }
 
     public function detail($mssv)

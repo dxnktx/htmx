@@ -43,7 +43,7 @@ class UpdateTripRequest extends BaseFormRequest
                 'required_if:has_ward_options,1',
                 Rule::exists('wards', 'id')->where('station_id', $this->input('station_id')),
             ],
-            'dia_diem_xuong_xe' => 'required',
+            'dia_diem_xuong_xe' => 'nullable',
             'dong_y_cam_ket' => 'required',
             'trang_thai_ho_tro_khac' => [
                 'required',

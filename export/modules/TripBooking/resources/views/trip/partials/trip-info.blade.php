@@ -225,15 +225,17 @@
     </script>
 @endpush
 
-<div class='row mb-3'>
-    <label for='dia_diem_xuong_xe'
-        class='col-sm-2 col-form-label'>{{ __('Địa điểm khác') }}</label>
-    <div class='col-sm-10'>
-        <input type='text' name='dia_diem_xuong_xe'
-            class='form-control @error('dia_diem_xuong_xe') is-invalid @enderror'
-            value='{{ old('dia_diem_xuong_xe', $trip->dia_diem_xuong_xe) }}' placeholder="Ghi rõ địa điểm và địa chỉ, kèm link Google Map nếu có" required/>
-        @error('dia_diem_xuong_xe')
-            <div class='invalid-feedback'>{{ $message }}</div>
-        @enderror
+@if (!($hideDiaDiemXuongXe ?? false))
+    <div class='row mb-3'>
+        <label for='dia_diem_xuong_xe'
+            class='col-sm-2 col-form-label'>{{ __('Địa điểm khác') }}</label>
+        <div class='col-sm-10'>
+            <input type='text' name='dia_diem_xuong_xe'
+                class='form-control @error('dia_diem_xuong_xe') is-invalid @enderror'
+                value='{{ old('dia_diem_xuong_xe', $trip->dia_diem_xuong_xe) }}' placeholder="Ghi rõ địa điểm và địa chỉ, kèm link Google Map nếu có" required/>
+            @error('dia_diem_xuong_xe')
+                <div class='invalid-feedback'>{{ $message }}</div>
+            @enderror
+        </div>
     </div>
-</div>
+@endif
