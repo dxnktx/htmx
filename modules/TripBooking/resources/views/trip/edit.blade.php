@@ -10,7 +10,7 @@
     @if((strtotime(now()) <= ENV('COUNTDOWN_END')) )
     <div class="container mt-5">
         <h2 class="text-center mb-4">{{ __('Đăng ký hành trình') }}</h2>
-        <p class="col-md-8" style="margin:0 auto; color: #ff0000; font-weight: 600; text-align: center; border: 1px solid #ff0000; border-radius: 8px; padding: 10px; margin-bottom: 20px;">Lịch khởi hành chuyến xe Chương trình Hành trình mùa xuân năm 2027 vào lúc 06g00 ngày 28/01/2027 (nhằm ngày 21 tháng Chạp âm lịch)</p>
+        <p class="col-md-8" style="margin:0 auto; color: #ff0000; font-weight: 600; text-align: center; border: 1px solid #ff0000; border-radius: 8px; padding: 10px; margin-bottom: 20px;">Lịch khởi hành chuyến xe Chương trình Hành trình mùa xuân năm 2027 vào lúc 06g00 ngày 28/01/2027 <br/>(nhằm ngày 21 tháng Chạp âm lịch)</p>
         @if(!auth()->check())
         <!--<p class="text-center text-bg-success" style="padding: 5px 0;">{{ __('Nếu bạn là sinh viên nội trú, vui lòng sử dụng TÀI KHOẢN SINH VIÊN NỘI TRÚ để đăng nhập và thực hiện ') }} <a class="btn btn-danger" href="{{ route('login') }}">{{ __('ĐĂNG KÝ TẠI ĐÂY') }}</a> </p>-->
         @endif

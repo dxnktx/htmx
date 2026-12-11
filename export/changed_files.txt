@@ -1,0 +1,5 @@
+changed_files.txt
+modules/TripBooking/resources/views/trip/detail.blade.php
+modules/TripBooking/resources/views/trip/partials/trip-info.blade.php
+modules/TripBooking/src/Http/Requests/Trip/UpdateTripRequest.php
+modules/TripBooking/src/Repositories/Trip/TripRepository.php

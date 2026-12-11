@@ -105,6 +105,8 @@
 </div>
 
 <input type="hidden" id="station_id" name="station_id" value="{{ old('station_id') }}">
+<input type="hidden" id="has_ward_options" name="has_ward_options"
+    value="{{ old('has_ward_options', 0) }}">
 
 <div class='row mb-3'>
     <label for='ward_id' class='col-sm-2 col-form-label'>{{ __('Địa điểm xuống xe') }}</label>
@@ -113,7 +115,7 @@
             class='form-control @error('ward_id') is-invalid @enderror'
             data-endpoint="{{ route('trip_wards') }}"
             data-selected-ward="{{ old('ward_id', $trip->ward_id) }}"
-            required disabled>
+            disabled>
             <option value="">-- Vui lòng chọn tỉnh/thành trước --</option>
         </select>
         @error('ward_id')
@@ -129,9 +131,10 @@
             const stationSelect = document.getElementById('tinh_thanh');
             const stationIdInput = document.getElementById('station_id');
             const wardSelect = document.getElementById('ward_id');
+            const hasWardOptionsInput = document.getElementById('has_ward_options');
             const wardLoadError = document.getElementById('ward-load-error');
 
-            if (!stationSelect || !stationIdInput || !wardSelect) {
+            if (!stationSelect || !stationIdInput || !wardSelect || !hasWardOptionsInput) {
                 return;
             }
 
@@ -144,9 +147,11 @@
                 const stationId = stationSelect.selectedOptions[0]?.dataset.stationId;
                 stationIdInput.value = stationId || '';
                 wardSelect.replaceChildren(new Option(
-                    stationId ? 'Đang tải phường/xã...' : '-- Vui lòng chọn tỉnh/thành trước --',
+                    stationId ? 'Đang tải Điểm xuống xe...' : '-- Vui lòng chọn tỉnh/thành trước --',
                     ''
                 ));
+                hasWardOptionsInput.value = '0';
+                wardSelect.required = false;
                 wardSelect.disabled = !stationId;
                 wardLoadError.textContent = '';
                 wardLoadError.hidden = true;
@@ -169,12 +174,12 @@
                     });
 
                     if (!response.ok) {
-                        throw new Error('Không thể tải danh sách phường/xã.');
+                        throw new Error('Không thể tải danh sách địa điểm xuống xe.');
                     }
 
                     const wards = await response.json();
                     wardSelect.replaceChildren(new Option(
-                        wards.length ? '-- Vui lòng chọn --' : '-- Chưa có phường/xã --',
+                        wards.length ? '-- Vui lòng chọn --' : '-- Chưa có địa điểm xuống xe --',
                         ''
                     ));
 
@@ -186,8 +191,12 @@
                         wardSelect.add(option);
                     }
 
+                    const hasWardOptions = wards.length > 0;
+                    hasWardOptionsInput.value = hasWardOptions ? '1' : '0';
+                    wardSelect.required = hasWardOptions;
+
                     if (wards.length === 0) {
-                        wardLoadError.textContent = 'Tỉnh/thành phố này chưa có dữ liệu phường/xã.';
+                        wardLoadError.textContent = 'Tỉnh/thành phố này chưa có địa điểm xuống xe.';
                         wardLoadError.hidden = false;
                     }
 
@@ -197,8 +206,10 @@
                         return;
                     }
 
-                    wardSelect.replaceChildren(new Option('-- Không thể tải phường/xã --', ''));
-                    wardLoadError.textContent = 'Không thể tải danh sách phường/xã. Vui lòng thử lại.';
+                    wardSelect.replaceChildren(new Option('-- Không thể tải địa điểm xuống xe --', ''));
+                    hasWardOptionsInput.value = '0';
+                    wardSelect.required = false;
+                    wardLoadError.textContent = 'Không thể tải danh sách địa điểm xuống xe. Vui lòng thử lại.';
                     wardLoadError.hidden = false;
                     wardSelect.setAttribute('aria-busy', 'false');
                 }

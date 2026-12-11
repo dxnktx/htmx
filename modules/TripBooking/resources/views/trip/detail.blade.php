@@ -187,12 +187,12 @@
                 <label for='tinh_thanh' class='col-md-12 col-form-label'>{{ __('Điểm đến') }}</label>
                 <div class='col-md-12'>
                     <select name="tinh_thanh" class='form-control' disabled>
-                        <option value="{{ $trip->tinh_thanh }}">{{ $ward->name ?? '' }}, {{ $trip->tinh_thanh }}</option>
+                        <option value="{{ $trip->tinh_thanh }}">{{ !empty($ward->name) ? $ward->name . ', ' : '' }} {{ $trip->tinh_thanh }}</option>
                     </select>
                 </div>
             </div>
             <div class='col-md-3 col-6'>
-                <label for='dia_diem_xuong_xe' class='col-md-12 col-form-label'>{{ __('Địa điểm xuống xe') }}</label>
+                <label for='dia_diem_xuong_xe' class='col-md-12 col-form-label'>{{ __('Địa điểm khác') }}</label>
                 <div class='col-md-12'>
                     <select name="dia_diem_xuong_xe" class='form-control' disabled>
                         <option value="{{ $trip->dia_diem_xuong_xe }}">{{ $trip->dia_diem_xuong_xe }}</option>

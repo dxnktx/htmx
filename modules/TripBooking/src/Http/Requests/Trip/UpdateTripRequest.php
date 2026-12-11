@@ -7,6 +7,15 @@ use Modules\TripBooking\src\Http\Requests\BaseFormRequest;
 
 class UpdateTripRequest extends BaseFormRequest
 {
+    protected function prepareForValidation(): void
+    {
+        if (trim((string) $this->input('ward_id')) === '') {
+            $this->merge([
+                'ward_id' => null,
+            ]);
+        }
+    }
+
     public function authorize(): bool
     {
         return true;
@@ -29,8 +38,9 @@ class UpdateTripRequest extends BaseFormRequest
                 Rule::exists('stations', 'id')->where('tinh_thanh', $this->input('tinh_thanh')),
             ],
             'ward_id' => [
-                'required',
+                'nullable',
                 'integer',
+                'required_if:has_ward_options,1',
                 Rule::exists('wards', 'id')->where('station_id', $this->input('station_id')),
             ],
             'dia_diem_xuong_xe' => 'required',
@@ -71,7 +81,7 @@ class UpdateTripRequest extends BaseFormRequest
             'tinh_thanh.required' => 'Tỉnh thành đi đến không được để trống.',
             'station_id.required' => 'Vui lòng chọn tỉnh/thành phố hợp lệ.',
             'station_id.exists' => 'Tỉnh/thành phố đã chọn không hợp lệ.',
-            'ward_id.required' => 'Vui lòng chọn phường/xã.',
+            'ward_id.required_if' => 'Vui lòng chọn địa điểm xuống xe.',
             'ward_id.exists' => 'Phường/xã không thuộc tỉnh/thành phố đã chọn.',
             'dia_diem_xuong_xe.required' => 'Địa điểm xuống xe không được để trống.',
             'ho_va_ten.required' => 'Họ và tên không được để trống.',
