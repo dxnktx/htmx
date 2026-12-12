@@ -18,6 +18,7 @@ use Modules\Authetication\src\Models\User;
 use Modules\TripBooking\src\Models\Route;
 use Modules\TripBooking\src\Models\Station;
 use Modules\TripBooking\src\Models\Student;
+use Modules\TripBooking\src\Support\TripAccessScope;
 
 use Illuminate\Routing\Controllers\HasMiddleware;
 use Illuminate\Routing\Controllers\Middleware;
@@ -29,14 +30,16 @@ class UpdateTripController extends Controller
     private $stationRepository;
     private $unitRepository;
     private $bankRepository;
+    private $tripAccessScope;
 
-    public function __construct(TripRepositoryInterface $tripRepository, RouteRepositoryInterface $routeRepository, StationRepositoryInterface $stationRepository, UnitRepositoryInterface $unitRepository, BankRepositoryInterface $bankRepository)
+    public function __construct(TripRepositoryInterface $tripRepository, RouteRepositoryInterface $routeRepository, StationRepositoryInterface $stationRepository, UnitRepositoryInterface $unitRepository, BankRepositoryInterface $bankRepository, TripAccessScope $tripAccessScope)
     {
         $this->tripRepository = $tripRepository;
         $this->routeRepository = $routeRepository;
         $this->stationRepository = $stationRepository;
         $this->unitRepository = $unitRepository;
         $this->bankRepository = $bankRepository;
+        $this->tripAccessScope = $tripAccessScope;
     }
 
     public function create($id = null)
@@ -57,7 +60,12 @@ class UpdateTripController extends Controller
 
     public function detail($mssv)
     {
-        $trip = $this->tripRepository->findBy('ma_sinh_vien', $mssv);
+        if ($this->tripAccessScope->isRole4()) {
+            $trip = $this->tripAccessScope->findTripForRole4ByMssv($mssv);
+        } else {
+            $trip = $this->tripRepository->findBy('ma_sinh_vien', $mssv);
+        }
+
         $user = User::where('ma_sinh_vien', $trip->ma_sinh_vien)->first();
         $student = Student::where('ma_sinh_vien', $trip->ma_sinh_vien)->first();
         $ward = Ward::where('id', $trip->ward_id)->first();
@@ -92,7 +100,7 @@ class UpdateTripController extends Controller
 
     public function reset($id)
     {
-        $trip_single = $this->tripRepository->find($id);
+        $trip_single = $this->findTripForAction($id);
         $trip_single->status = 0;
         $trip_single->update();
 
@@ -101,7 +109,7 @@ class UpdateTripController extends Controller
 
     public function approve($id)
     {
-        $trip_single = $this->tripRepository->find($id);
+        $trip_single = $this->findTripForAction($id);
         $trip_single->status = 1;
         $trip_single->update();
 
@@ -126,7 +134,7 @@ class UpdateTripController extends Controller
 
     public function reject($id)
     {
-        $trip_single = $this->tripRepository->find($id);
+        $trip_single = $this->findTripForAction($id);
         $trip_single->status = 2;
         $trip_single->update();
 
@@ -144,5 +152,14 @@ class UpdateTripController extends Controller
         Mail::to($trip_single->rUser->email)->send(new Websitemail($subject, $message));
 
         return redirect()->back()->with('success', __('Data is updated successfully.'));
+    }
+
+    private function findTripForAction($id)
+    {
+        if ($this->tripAccessScope->isRole4()) {
+            return $this->tripAccessScope->findTripForRole4ById($id);
+        }
+
+        return $this->tripRepository->find($id);
     }
 }

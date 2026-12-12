@@ -13,15 +13,26 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 
 use Modules\TripBooking\src\Exports\StudentExport;
+use Modules\TripBooking\src\Support\StudentAccessScope;
 use Maatwebsite\Excel\Facades\Excel;
 
 class StudentRepository extends BaseRepository implements StudentRepositoryInterface
 {
     protected $model;
+    private $studentAccessScope;
 
-    public function __construct(Student $model)
+    public function __construct(Student $model, StudentAccessScope $studentAccessScope)
     {
         parent::__construct($model);
+        $this->studentAccessScope = $studentAccessScope;
+    }
+
+    public function all()
+    {
+        $query = $this->model->newQuery();
+        $query = $this->studentAccessScope->scopeForRole4($query);
+
+        return $query->orderBy('created_at', 'desc')->paginate(10);
     }
 
     public function update($request)
@@ -69,7 +80,10 @@ class StudentRepository extends BaseRepository implements StudentRepositoryInter
      */
     public function search(SearchStudentRequest $request)
     {
-        return $this->model->filter(new StudentFilter($request))->paginate(10);
+        $query = $this->model->newQuery();
+        $query = $this->studentAccessScope->scopeForRole4($query);
+
+        return $query->filter(new StudentFilter($request))->paginate(10);
     }
 
     /**
@@ -77,8 +91,18 @@ class StudentRepository extends BaseRepository implements StudentRepositoryInter
      *
      * @return bool
      */
-    public function export()
+    public function export(Request $request)
     {
-        return Excel::download(new StudentExport, 'student.xlsx');
+        if (!$this->studentAccessScope->isRole4()) {
+            return Excel::download(new StudentExport, 'student.xlsx');
+        }
+
+        $query = $this->model->newQuery()
+            ->with('rUser', 'rTrip.ward')
+            ->orderBy('created_at');
+        $query = $this->studentAccessScope->scopeForRole4($query);
+        $query = $query->filter(new StudentFilter($request));
+
+        return Excel::download(new StudentExport($query), 'student.xlsx');
     }
 }

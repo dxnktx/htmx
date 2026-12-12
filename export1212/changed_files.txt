@@ -1,0 +1,14 @@
+app/Http/Middleware/SurveyRole4Middleware.php
+changed_files.txt
+modules/JangKeyte/resources/views/layout/partials/menu.blade.php
+modules/TripBooking/resources/views/student/index.blade.php
+modules/TripBooking/src/Exports/StudentExport.php
+modules/TripBooking/src/Http/Controllers/Student/StudentController.php
+modules/TripBooking/src/Http/Controllers/Trip/TripController.php
+modules/TripBooking/src/Http/Controllers/Trip/UpdateTripController.php
+modules/TripBooking/src/Repositories/Student/StudentRepository.php
+modules/TripBooking/src/Repositories/Student/StudentRepositoryInterface.php
+modules/TripBooking/src/Support/DeleteAccessGuard.php
+modules/TripBooking/src/Support/StudentAccessScope.php
+modules/TripBooking/src/Support/TripAccessScope.php
+routes/web.php

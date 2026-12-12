@@ -2,20 +2,17 @@
 
 namespace Modules\TripBooking\src\Exports;
 
-use Illuminate\Http\Request;
 use Illuminate\Contracts\View\View;
-use Illuminate\Support\Facades\Route;
-use Modules\TripBooking\src\Models\Student;
-use Modules\TripBooking\src\Filters\StudentFilter;
+use Illuminate\Database\Eloquent\Builder;
 use Maatwebsite\Excel\Concerns\FromView;
 
 class StudentExport implements FromView
 {
-    //private $id;
-    private $request;
+    private $query;
 
-    public function __construct(Request $request=null) {
-    	$this->request = $request;
+    public function __construct(Builder $query = null)
+    {
+        $this->query = $query;
     }
 
     /**
@@ -23,7 +20,9 @@ class StudentExport implements FromView
     */
     public function view(): View
     {
-        $students = \Modules\TripBooking\src\Models\Student::with('rUser', 'rTrip.ward')->orderBy('created_at')->get();
+        $students = $this->query
+            ? $this->query->get()
+            : \Modules\TripBooking\src\Models\Student::with('rUser', 'rTrip.ward')->orderBy('created_at')->get();
         
         return view('TripBooking::student.export', [
             'students' => $students,

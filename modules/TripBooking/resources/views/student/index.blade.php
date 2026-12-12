@@ -3,7 +3,7 @@
 @section('heading', __('Students'))
 
 @section('button')
-<a href="{{ route('student_export') }}" class="btn btn-primary btn-sm ms-2"><i class="bi bi-cloud-download"></i> {{ __('Export') }}</a>
+<a href="{{ route('student_export', request()->only(['keyword', 'don_vi_dao_tao', 'sinh_vien_nam_thu'])) }}" class="btn btn-primary btn-sm ms-2"><i class="bi bi-cloud-download"></i> {{ __('Export') }}</a>
 @endsection
 
 @section('main_content')
