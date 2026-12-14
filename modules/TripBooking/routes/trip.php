@@ -5,14 +5,18 @@ use Modules\TripBooking\src\Http\Controllers\Trip\SearchTripController;
 use Modules\TripBooking\src\Http\Controllers\Trip\TripController;
 use Modules\TripBooking\src\Http\Controllers\Trip\UpdateTripController;
 use Modules\TripBooking\src\Http\Controllers\Trip\WardLookupController;
+use Modules\TripBooking\src\Http\Middleware\TripRegistrationOpeningMiddleware;
 
 Route::group(['middleware' => 'locale'], function () {
 
     // routes for trip
     Route::prefix('trip')->group(function () {
         Route::get('/wards', [WardLookupController::class, 'index'])->name('trip_wards');
-        Route::get('/create', [UpdateTripController::class, 'create']);
-        Route::post('/create', [UpdateTripController::class, 'store'])->name('trip_create');
+        Route::get('/create', [UpdateTripController::class, 'create'])
+            ->middleware(TripRegistrationOpeningMiddleware::class);
+        Route::post('/create', [UpdateTripController::class, 'store'])
+            ->middleware(TripRegistrationOpeningMiddleware::class)
+            ->name('trip_create');
         Route::get('/detail/{mssv?}', [UpdateTripController::class, 'detail'])->name('trip_detail');
         Route::post('update', [UpdateTripController::class, 'store'])->name('trip_update');
     });

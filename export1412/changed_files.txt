@@ -1,0 +1,5 @@
+changed_files.txt
+modules/TripBooking/config/trip.php
+modules/TripBooking/resources/views/trip/registration_closed.blade.php
+modules/TripBooking/routes/trip.php
+modules/TripBooking/src/Http/Middleware/TripRegistrationOpeningMiddleware.php
