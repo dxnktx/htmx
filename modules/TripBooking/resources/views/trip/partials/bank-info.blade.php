@@ -97,15 +97,14 @@
     </div>
 </div>
 
-<div class='row mb-3'>  
-    <div class='col-sm-12' style="margin-top: 20px;"> 
+<div class='row mb-3'>
+    <div class='col-sm-12' style="margin-top: 20px;">
         <input class="form-check-input" type="checkbox" value="1" name="dong_y_cam_ket"
             id="dong_y_cam_ket"
             class='form-control @error('dong_y_cam_ket') is-invalid @enderror'
-            value='{{ old('dong_y_cam_ket', $item->dong_y_cam_ket) }}' required>       
+            value='{{ old('dong_y_cam_ket', $item->dong_y_cam_ket) }}' required>
         <span class="form-check-label" for="dong_y_cam_ket" style="font-weight: 600; font-style:italic">
-            {{ __('Tôi cam kết thông tin trung thực, không nhận trùng hỗ trợ và hiểu rằng phương án hỗ trợ do Ban
-Tổ chức quyết định.') }}
+            {{ __('Tôi cam kết các thông tin kê khai là trung thực; không nhận trùng các khoản hỗ trợ có cùng nội dung. Trường hợp được nhận hỗ trợ từ nguồn khác hoặc không tiếp tục tham gia chương trình, tôi sẽ chủ động thông báo kịp thời cho Ban Tổ chức. Tôi đồng ý cung cấp thông tin và hiểu rằng phương án hỗ trợ do Ban Tổ chức xem xét, quyết định.') }}
 </span>
         @error('dong_y_cam_ket')
             <div class='invalid-feedback'>{{ $message }}</div>

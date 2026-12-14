@@ -28,7 +28,7 @@
             @default
                 <div class="alert alert-warning" role="alert">
                     {{ __('Thank you for your application, we are reviewing it and will get back to you as soon as possible. You can edit your application here.') }}
-                    <a href="{{ route('trip_create') }}">{{ __('Edit') }}</a>
+                    <a href="{{ route('trip_edit') }}">{{ __('Edit') }}</a>
                 </div>
         @endswitch
         <div class="row mt-3">
