@@ -13,7 +13,10 @@ class SearchStudentRequest extends BaseFormRequest
 
     public function rules(): array
     {
-        return array_merge(parent::rules(), []);
+        return array_merge(parent::rules(), [
+            'loai_luu_tru' => ['nullable', 'in:ngoai_tru,noi_tru'],
+            'loai_dhqg' => ['nullable', 'in:dhqg,ngoai_dhqg'],
+        ]);
     }
 
     public function messages()

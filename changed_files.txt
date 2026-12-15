@@ -1,5 +1,5 @@
 changed_files.txt
-modules/TripBooking/config/trip.php
-modules/TripBooking/resources/views/trip/registration_closed.blade.php
-modules/TripBooking/routes/trip.php
-modules/TripBooking/src/Http/Middleware/TripRegistrationOpeningMiddleware.php
+modules/TripBooking/resources/views/student/index.blade.php
+modules/TripBooking/src/Filters/StudentSearchFilter.php
+modules/TripBooking/src/Http/Requests/Student/SearchStudentRequest.php
+modules/TripBooking/src/Repositories/Student/StudentRepository.php

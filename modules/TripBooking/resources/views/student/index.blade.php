@@ -22,6 +22,16 @@
                 <input name="keyword" class="form-control search-input ps-5 @error('keyword') is-invalid @enderror" value="{{ old('keyword') }}" type="search"
                     placeholder="{{ __('Search anything...') }}" aria-label="Search">
                 @error('keyword') <div class='invalid-feedback'>{{ $message }}</div> @enderror
+                <select name="loai_luu_tru" class="form-control ms-2" aria-label="{{ __('Loại lưu trú') }}">
+                    <option value="">{{ __('Tất cả') }}</option>
+                    <option value="ngoai_tru" @selected(request('loai_luu_tru') === 'ngoai_tru')>{{ __('Ngoại trú') }}</option>
+                    <option value="noi_tru" @selected(request('loai_luu_tru') === 'noi_tru')>{{ __('Nội trú') }}</option>
+                </select>
+                <select name="loai_dhqg" class="form-control ms-2" aria-label="{{ __('Loại sinh viên') }}">
+                    <option value="">{{ __('Tất cả') }}</option>
+                    <option value="dhqg" @selected(request('loai_dhqg') === 'dhqg')>{{ __('Sinh viên ĐHQG') }}</option>
+                    <option value="ngoai_dhqg" @selected(request('loai_dhqg') === 'ngoai_dhqg')>{{ __('Sinh viên ngoài ĐHQG') }}</option>
+                </select>
                 <button class="btn btn-search btn-outline-primary ms-2" type="submit">{{ __('Search') }}</button>
             </form>
         </div>

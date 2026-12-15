@@ -4,6 +4,7 @@ namespace Modules\TripBooking\src\Repositories\Student;
 
 use Modules\TripBooking\src\Models\Student;
 use Modules\TripBooking\src\Filters\StudentFilter;
+use Modules\TripBooking\src\Filters\StudentSearchFilter;
 use Modules\TripBooking\src\Http\Requests\Student\SearchStudentRequest;
 use Modules\TripBooking\src\Repositories\BaseRepository;
 
@@ -83,7 +84,7 @@ class StudentRepository extends BaseRepository implements StudentRepositoryInter
         $query = $this->model->newQuery();
         $query = $this->studentAccessScope->scopeForRole4($query);
 
-        return $query->filter(new StudentFilter($request))->paginate(10);
+        return $query->filter(new StudentSearchFilter($request))->paginate(10);
     }
 
     /**

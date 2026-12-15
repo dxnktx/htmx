@@ -124,7 +124,7 @@ class UpdateTripController extends Controller
         $subject = __('Kết quả đăng ký Chương trình “Hành trình mùa xuân” – Xuân Đinh Mùi 2027');
         $message = __('Chúc mừng đơn đăng ký tham gia Chương trình “Hành trình mùa xuân” – Xuân Đinh Mùi 2027 của bạn đã được xét duyệt thành công!<br><br>');
         $message .= __('Dưới đây là một số thông tin chính liên quan đến Lễ Khởi hành Chương trình “Hành trình mùa xuân” – Xuân Đinh Mùi 2027:<br>');
-        $message .= __('<strong>1. Thời gian tổ chức chương trình:</strong> 06g00 ngày 28 tháng 01 năm 2027 (Nhằm ngày 25 tháng Chạp năm Đinh Mùi 2027).<br><br>');
+        $message .= __('<strong>1. Thời gian tổ chức chương trình:</strong> 06g00 ngày 28 tháng 01 năm 2027 (Nhằm ngày 21 tháng Chạp năm Đinh Mùi 2027).<br><br>');
         $message .= __('<strong>2. Địa điểm tổ chức chương trình: </strong>Quảng trường Cột mốc chủ quyền quần đảo Trường Sa – Ký túc xá Khu B ĐHQG-HCM, Khu phố Tân Hòa, Phường Đông Hòa, Thành phố Hồ Chí Minh.<br>');
         $message .= __('Sinh viên được xét duyệt thành công sẽ tham gia chuyến xe theo sự phân công của Ban Tổ chức tại Lễ Khởi hành, đồng thời được hỗ trợ vé lượt vào sau Tết theo kế hoạch của chương trình. Thông tin về hình thức hỗ trợ, thời gian và thủ tục nhận vé sẽ được Ban Tổ chức thông báo cụ thể đến sinh viên.<br>');
         $message .= __('Các thông tin về thời gian tập trung, phương tiện di chuyển, lịch trình, hỗ trợ vé lượt vào sau Tết và những lưu ý cần thiết sẽ được cập nhật tại:  <a href="https://zalo.me/g/cww1r8tzijlfucmfzjih">Nhóm Zalo</a>. Bạn vui lòng tham gia nhóm để theo dõi và tiếp nhận thông tin mới nhất từ chương trình.<br>');
